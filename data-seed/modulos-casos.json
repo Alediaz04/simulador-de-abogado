@@ -20,6 +20,20 @@
     "justo cuando el reloj de la plaza marcaba las doce y cuarto de la tarde",
     "ante la mirada atónita de una convención de carteros"
   ],
+  "leyesActivas": [
+    "La última voluntad escrita en una servilleta de pizzería prevalece sobre cualquier ordenanza de tránsito astral",
+    "Todo artefacto invisible se considera bien estacionado si nadie tropieza con su sombra tres veces seguidas",
+    "Queda exento de habilitación municipal quien dialogue con fauna acuática utilizando únicamente preguntas retóricas",
+    "El murmullo de electrodomésticos en hervor constituye patrimonio folclórico libre de derechos de autor",
+    "Cualquier fenómeno meteorológico envasado al vacío se presume de uso doméstico salvo protesta formal de un nubarrón"
+  ],
+  "evidenciasDisponibles": [
+    "Un frasco etiquetado a mano «Suspiros de montaña, cosecha tardía» con sello de lacre",
+    "Una libreta de almacenero con tres croquis de dirigibles dibujados con crayón",
+    "Un boleto de calesita perforado dos veces en el mismo ángulo imposible",
+    "Una grabación en casete de cuarenta segundos donde solo se oye un burbujeo solemne",
+    "Un recibo de tintorería a nombre de «El Sospechoso de Siempre» manchado con almíbar"
+  ],
   "parametrosBase": [
     { "gravedad": 5, "absurdo": 5, "evidencia_disponible": 2 },
     { "gravedad": 6, "absurdo": 7, "evidencia_disponible": 4 },

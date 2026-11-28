@@ -295,8 +295,40 @@ h4,
 
 .texto-destacado {
   color: var(--texto-principal);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
   font-size: 0.98rem;
+  overflow-wrap: anywhere;
+}
+
+.modulos-narrativos-caso {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.2rem;
+}
+
+.bloque-modulo-caso {
+  background: rgba(13, 17, 26, 0.45);
+  border: 1px solid var(--borde-dorado-suave);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+}
+
+.etiqueta-modulo-caso {
+  display: block;
+  font-family: var(--fuente-serifa);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dorado);
+  margin-bottom: 0.2rem;
+}
+
+.bloque-modulo-caso p {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+  font-style: italic;
   overflow-wrap: anywhere;
 }
 
@@ -317,21 +349,61 @@ h4,
 
 .fila-parametro {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
+  flex-direction: column;
+  gap: 0.45rem;
   background: var(--bg-panel-elevado);
+  border: 1px solid rgba(228, 185, 88, 0.2);
   border-left: 3px solid var(--dorado);
-  padding: 0.6rem 0.85rem;
+  padding: 0.65rem 0.85rem;
   border-radius: 6px;
   font-size: 0.93rem;
 }
 
-.fila-parametro strong {
+.cabecera-parametro {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.etiqueta-parametro {
+  color: var(--texto-principal);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.fila-parametro strong,
+.valor-parametro {
   color: var(--dorado-intenso);
   font-family: var(--fuente-serifa);
   font-size: 1rem;
   white-space: nowrap;
+}
+
+.barra-parametro-pista {
+  width: 100%;
+  height: 11px;
+  background: rgba(10, 14, 23, 0.78);
+  border: 1px solid var(--borde-dorado-suave);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.barra-parametro-relleno {
+  height: 100%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(10% - 1px),
+      rgba(13, 17, 26, 0.35) calc(10% - 1px),
+      rgba(13, 17, 26, 0.35) 10%
+    ),
+    linear-gradient(90deg, var(--dorado-oscuro) 0%, var(--dorado) 55%, var(--dorado-intenso) 100%);
+  border-radius: 999px;
+  box-shadow: 0 0 8px rgba(228, 185, 88, 0.35);
+  transition: width 0.25s ease-out;
 }
 
 /* ==========================================================================

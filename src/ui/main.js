@@ -34,6 +34,8 @@ const btnNuevaPartida = document.getElementById('btn-nueva-partida');
 
 const casoTitulo = document.getElementById('caso-titulo');
 const casoDescripcion = document.getElementById('caso-descripcion');
+const casoLeyActiva = document.getElementById('caso-ley-activa');
+const casoEvidenciaTexto = document.getElementById('caso-evidencia-texto');
 const casoParametros = document.getElementById('caso-parametros');
 
 const juezNombre = document.getElementById('juez-nombre');
@@ -96,11 +98,35 @@ function renderizarFilasParametros(contenedor, pares) {
   for (const { etiqueta, valor } of pares) {
     const fila = document.createElement('div');
     fila.className = 'fila-parametro';
+
+    const cabecera = document.createElement('div');
+    cabecera.className = 'cabecera-parametro';
+
     const span = document.createElement('span');
+    span.className = 'etiqueta-parametro';
     span.textContent = etiqueta;
+
     const strong = document.createElement('strong');
+    strong.className = 'valor-parametro';
     strong.textContent = `${valor} / 10`;
-    fila.append(span, strong);
+
+    cabecera.append(span, strong);
+
+    const pistaBarra = document.createElement('div');
+    pistaBarra.className = 'barra-parametro-pista';
+    pistaBarra.setAttribute('role', 'progressbar');
+    pistaBarra.setAttribute('aria-label', etiqueta);
+    pistaBarra.setAttribute('aria-valuemin', '0');
+    pistaBarra.setAttribute('aria-valuemax', '10');
+    pistaBarra.setAttribute('aria-valuenow', String(valor));
+
+    const rellenoBarra = document.createElement('div');
+    rellenoBarra.className = 'barra-parametro-relleno';
+    const porcentaje = Math.min(100, Math.max(0, (Number(valor) / 10) * 100));
+    rellenoBarra.style.width = `${porcentaje}%`;
+
+    pistaBarra.appendChild(rellenoBarra);
+    fila.append(cabecera, pistaBarra);
     contenedor.appendChild(fila);
   }
 }
@@ -203,6 +229,8 @@ function prepararNuevoCasoYJuez() {
 
   casoTitulo.textContent = casoActual.titulo;
   casoDescripcion.textContent = casoActual.descripcionCompleta;
+  casoLeyActiva.textContent = casoActual.leyActiva;
+  casoEvidenciaTexto.textContent = casoActual.evidenciaDisponibleTexto;
   renderizarFilasParametros(casoParametros, [
     { etiqueta: 'Gravedad', valor: casoActual.gravedad },
     { etiqueta: 'Absurdo', valor: casoActual.absurdo },
