@@ -40,6 +40,16 @@
     "bonusEvidencia": 2
   },
   {
+    "id": "ev-05",
+    "tipo": "evidencia",
+    "nombre": "Servilleta con Croquis de Coartada Cuántica",
+    "descripcion": "Diagrama trazado con mostaza que prueba que el acusado estuvo simultáneamente en la fila del banco y durmiendo la siesta.",
+    "formalidad": -2,
+    "ironia": 3,
+    "teatralidad": 0,
+    "bonusEvidencia": 1
+  },
+  {
     "id": "ley-01",
     "tipo": "ley",
     "nombre": "Ley de Gravedad Opcional de 1842",
@@ -80,6 +90,16 @@
     "bonusEvidencia": 1
   },
   {
+    "id": "ley-05",
+    "tipo": "ley",
+    "nombre": "Decreto de Inmunidad por Siesta Interrumpida",
+    "descripcion": "Fallo plenario que declara nulo todo acto jurídico ocurrido dentro de los quince minutos posteriores a sonar el despertador.",
+    "formalidad": 1,
+    "ironia": -1,
+    "teatralidad": 4,
+    "bonusEvidencia": 0
+  },
+  {
     "id": "tes-01",
     "tipo": "testigo",
     "nombre": "Loro Bilingüe con Amnesia Selectiva",
@@ -118,5 +138,15 @@
     "ironia": -1,
     "teatralidad": -2,
     "bonusEvidencia": 2
+  },
+  {
+    "id": "tes-05",
+    "tipo": "testigo",
+    "nombre": "Boletero de Tren Fantasma Jubilado",
+    "descripcion": "Asegura con solemnidad inquebrantable haber picado el boleto del acusado en el túnel del terror a la hora señalada.",
+    "formalidad": 3,
+    "ironia": 1,
+    "teatralidad": 3,
+    "bonusEvidencia": 1
   }
 ]
