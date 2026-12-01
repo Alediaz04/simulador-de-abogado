@@ -9,7 +9,11 @@ import { EstrategiaParametrica } from '../src/engine/veredicto/EstrategiaVeredic
 import { PerfilJuez } from '../src/engine/jueces/PerfilJuez.js';
 import { repartirMano } from '../src/engine/mano/repartirMano.js';
 import { HistorialMemoria } from '../src/data/historialMemoria.js';
-import { PESOS_VEREDICTO } from '../src/config/pesos.js';
+import {
+  PESOS_VEREDICTO,
+  PENALIZACION_POR_REPETICION,
+  TOPE_PENALIZACION_HISTORIAL
+} from '../src/config/pesos.js';
 import { UMBRAL_VEREDICTO } from '../src/config/umbral.js';
 import { TAMANO_MANO } from '../src/config/juego.js';
 
@@ -100,13 +104,58 @@ test('la primera partida con un juez NO tiene penalización por historial (inclu
   assert.equal(hay, false);
 });
 
-test('repetir tipo de carta en una partida posterior con el mismo juez agrega la penalización por historial', async () => {
+test('repetir tipo de carta en una partida posterior con el mismo juez descuenta PENALIZACION_POR_REPETICION por tipo repetido y detalla las repeticiones', async () => {
   const motor = crearMotor();
   await jugar(motor, CASO, JUEZ, [cartaDeTipo('evidencia', 0), cartaDeTipo('ley', 0)]);
   const { veredicto } = await jugar(motor, CASO, JUEZ, [cartaDeTipo('evidencia', 1), cartaDeTipo('ley', 1)]);
   const linea = veredicto.lineasDesglose.find((l) => l.termino === 'penalización por historial');
   assert.ok(linea, 'debería existir la línea de penalización');
-  assert.ok(linea.aporte < 0);
+  assert.equal(linea.aporte, -(2 * PENALIZACION_POR_REPETICION));
+  assert.match(linea.detalle, /Evidencia \(2\.ª vez ante este juez\)/);
+  assert.match(linea.detalle, /Ley \(2\.ª vez ante este juez\)/);
+});
+
+test('la penalización por historial respeta TOPE_PENALIZACION_HISTORIAL y contarUsosPorTipoConJuez cuenta partidas previas', async () => {
+  const repo = new HistorialMemoria();
+  const motor = new MotorJuicio({
+    estrategiaVeredicto: new EstrategiaParametrica(PESOS_VEREDICTO, UMBRAL_VEREDICTO),
+    repositorioHistorial: repo
+  });
+
+  // Partida 1: juega evidencia, ley y testigo
+  await jugar(motor, CASO, JUEZ, [
+    cartaDeTipo('evidencia', 0),
+    cartaDeTipo('ley', 0),
+    cartaDeTipo('testigo', 0)
+  ]);
+
+  const usos = await repo.contarUsosPorTipoConJuez(JUEZ.id);
+  assert.deepEqual(usos, { evidencia: 1, ley: 1, testigo: 1 });
+
+  // Partida 2: repite los 3 tipos -> -3 (igual al tope)
+  const { veredicto } = await jugar(motor, CASO, JUEZ, [
+    cartaDeTipo('evidencia', 1),
+    cartaDeTipo('ley', 1),
+    cartaDeTipo('testigo', 1)
+  ]);
+  const linea = veredicto.lineasDesglose.find((l) => l.termino === 'penalización por historial');
+  assert.ok(linea);
+  assert.equal(linea.aporte, -Math.min(3 * PENALIZACION_POR_REPETICION, TOPE_PENALIZACION_HISTORIAL));
+
+  // Estrategia con tope más bajo verifica que el clamp al tope funciona
+  motor.cambiarEstrategiaVeredicto(
+    new EstrategiaParametrica(
+      { ...PESOS_VEREDICTO, PENALIZACION_POR_REPETICION: 2, TOPE_PENALIZACION_HISTORIAL: 3 },
+      UMBRAL_VEREDICTO
+    )
+  );
+  const { veredicto: veredictoConTope } = await jugar(motor, CASO, JUEZ, [
+    cartaDeTipo('evidencia', 0),
+    cartaDeTipo('ley', 0),
+    cartaDeTipo('testigo', 0)
+  ]);
+  const lineaTope = veredictoConTope.lineasDesglose.find((l) => l.termino === 'penalización por historial');
+  assert.equal(lineaTope.aporte, -3);
 });
 
 test('el historial con un juez NO penaliza a otro juez', async () => {

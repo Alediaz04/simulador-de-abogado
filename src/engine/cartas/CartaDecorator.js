@@ -1,15 +1,10 @@
-/**
- * Limita un valor numérico al rango [0, 10] (clamp).
- * @param {number} valor
- * @returns {number}
- */
-function clamp0a10(valor) {
-  return Math.min(10, Math.max(0, valor));
-}
+import { clamp0a10 } from '../alegato.js';
 
 /**
  * Decorador que envuelve un Alegato y suma o resta sobre formalidad, ironia, teatralidad y bonus de evidencia.
- * Limita (clamp) formalidad, ironia y teatralidad al rango de 0 a 10 después de aplicar cada carta.
+ * Acumula los efectos de todas las cartas sin cortar en cada paso (vía métodos brutos),
+ * y limita (clamp) formalidad, ironia y teatralidad al rango [0, 10] UNA sola vez al calcular el valor final.
+ * De esta manera, el orden en que se juegan las cartas no altera el resultado.
  * Sin combos ni efectos especiales entre cartas.
  */
 export class CartaDecorator {
@@ -25,23 +20,55 @@ export class CartaDecorator {
     this.carta = datosCarta;
   }
 
-  // Se aplica clamp al rango [0, 10] tras sumar/restar el modificador de la carta
+  obtenerFormalidadBruta() {
+    return this.alegato.obtenerFormalidadBruta() + (this.carta.formalidad ?? 0);
+  }
+
+  obtenerIroniaBruta() {
+    return this.alegato.obtenerIroniaBruta() + (this.carta.ironia ?? 0);
+  }
+
+  obtenerTeatralidadBruta() {
+    return this.alegato.obtenerTeatralidadBruta() + (this.carta.teatralidad ?? 0);
+  }
+
+  // Clamp aplicado UNA sola vez sobre la suma total acumulada
   obtenerFormalidad() {
-    return clamp0a10(this.alegato.obtenerFormalidad() + (this.carta.formalidad ?? 0));
+    return clamp0a10(this.obtenerFormalidadBruta());
   }
 
-  // Se aplica clamp al rango [0, 10] tras sumar/restar el modificador de la carta
+  // Clamp aplicado UNA sola vez sobre la suma total acumulada
   obtenerIronia() {
-    return clamp0a10(this.alegato.obtenerIronia() + (this.carta.ironia ?? 0));
+    return clamp0a10(this.obtenerIroniaBruta());
   }
 
-  // Se aplica clamp al rango [0, 10] tras sumar/restar el modificador de la carta
+  // Clamp aplicado UNA sola vez sobre la suma total acumulada
   obtenerTeatralidad() {
-    return clamp0a10(this.alegato.obtenerTeatralidad() + (this.carta.teatralidad ?? 0));
+    return clamp0a10(this.obtenerTeatralidadBruta());
   }
 
   obtenerBonusEvidencia() {
     return this.alegato.obtenerBonusEvidencia() + (this.carta.bonusEvidencia ?? 0);
+  }
+
+  /**
+   * Informa por parámetro el valor sin limitar y el valor final (con clamp 0..10).
+   */
+  obtenerResumenParametros() {
+    return {
+      formalidad: {
+        sinLimitar: this.obtenerFormalidadBruta(),
+        final: this.obtenerFormalidad()
+      },
+      ironia: {
+        sinLimitar: this.obtenerIroniaBruta(),
+        final: this.obtenerIronia()
+      },
+      teatralidad: {
+        sinLimitar: this.obtenerTeatralidadBruta(),
+        final: this.obtenerTeatralidad()
+      }
+    };
   }
 
   obtenerCartasJugadas() {

@@ -102,27 +102,25 @@ export class MotorJuicio {
       );
     }
 
-    const tiposJugados = this.cartasJugadas.map((c) => c.tipo);
-    const repitioTipoCartaConJuez = await this.repositorioHistorial.repitioTipoCartaConJuez(
-      this.juezActual.id,
-      tiposJugados
+    const usosPreviosPorTipo = await this.repositorioHistorial.contarUsosPorTipoConJuez(
+      this.juezActual.id
     );
 
     const desgloseVeredicto = this.estrategiaVeredicto.calcular({
       alegato: this.alegatoActual,
       juez: this.juezActual,
       caso: this.casoActual,
-      repitioTipoCartaConJuez
+      usosPreviosPorTipo
     });
 
-    if (repitioTipoCartaConJuez) {
-      const lineaPenalizacion = desgloseVeredicto.lineasDesglose.find(
-        (l) => l.termino === 'penalización por historial'
-      );
+    const lineaPenalizacion = desgloseVeredicto.lineasDesglose.find(
+      (l) => l.termino === 'penalización por historial'
+    );
+    if (lineaPenalizacion) {
       this.eventos.emit('penalizacionAplicada', {
         termino: 'penalización por historial',
-        detalle: lineaPenalizacion?.detalle ?? 'Repitió un tipo de carta con ese juez',
-        aporte: lineaPenalizacion?.aporte ?? 0
+        detalle: lineaPenalizacion.detalle,
+        aporte: lineaPenalizacion.aporte
       });
     }
 

@@ -55,13 +55,13 @@ export class HistorialFirestore extends RepositorioHistorial {
   }
 
   /**
-   * Verifica en Firestore (filtrando por uid y juezId) si el jugador repitió un tipo de carta
-   * en partidas anteriores frente al mismo juez.
+   * Cuenta en Firestore (filtrando por uid y juezId) en cuántas partidas anteriores
+   * del mismo jugador ante ese juez se usó cada tipo de carta.
    * @param {string} juezId
-   * @param {Array<string>} tiposCartasJugadas
-   * @returns {Promise<boolean>}
+   * @returns {Promise<{ evidencia: number, ley: number, testigo: number }>}
    */
-  async repitioTipoCartaConJuez(juezId, tiposCartasJugadas) {
+  async contarUsosPorTipoConJuez(juezId) {
+    const conteo = { evidencia: 0, ley: 0, testigo: 0 };
     const consulta = query(
       this.coleccionRef,
       where('uid', '==', this.uid),
@@ -69,12 +69,29 @@ export class HistorialFirestore extends RepositorioHistorial {
     );
     const snapshot = await getDocs(consulta);
 
-    const partidasConEsteJuez = snapshot.docs.map((docSnap) => docSnap.data());
-    const tiposUsadosPreviamente = new Set(
-      partidasConEsteJuez.flatMap((p) => (p.cartas ?? []).map((c) => c.tipo))
-    );
+    for (const docSnap of snapshot.docs) {
+      const partida = docSnap.data();
+      const tiposEnPartida = new Set((partida.cartas ?? []).map((c) => c.tipo));
+      for (const tipo of tiposEnPartida) {
+        if (tipo in conteo) {
+          conteo[tipo] += 1;
+        }
+      }
+    }
 
-    return tiposCartasJugadas.some((tipo) => tiposUsadosPreviamente.has(tipo));
+    return conteo;
+  }
+
+  /**
+   * Verifica en Firestore (filtrando por uid y juezId) si el jugador repitió un tipo de carta
+   * en partidas anteriores frente al mismo juez.
+   * @param {string} juezId
+   * @param {Array<string>} tiposCartasJugadas
+   * @returns {Promise<boolean>}
+   */
+  async repitioTipoCartaConJuez(juezId, tiposCartasJugadas) {
+    const conteo = await this.contarUsosPorTipoConJuez(juezId);
+    return tiposCartasJugadas.some((tipo) => (conteo[tipo] ?? 0) > 0);
   }
 
   /**

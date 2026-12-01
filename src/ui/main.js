@@ -298,11 +298,22 @@ function renderizarPantallaVeredicto(registroPartida) {
     nombre.className = 'nombre-termino';
     nombre.textContent = linea.termino;
 
-    const detalle = document.createElement('span');
-    detalle.className = 'detalle-termino';
-    detalle.textContent = linea.detalle;
+    const explicacion = document.createElement('span');
+    explicacion.className = 'explicacion-termino';
+    explicacion.textContent = linea.explicacion || linea.detalle;
 
-    info.append(nombre, detalle);
+    const detallePlegable = document.createElement('details');
+    detallePlegable.className = 'detalle-calculo';
+
+    const resumenCalculo = document.createElement('summary');
+    resumenCalculo.textContent = 'Ver cálculo';
+
+    const formulaCalculo = document.createElement('p');
+    formulaCalculo.className = 'detalle-termino';
+    formulaCalculo.textContent = linea.detalle;
+
+    detallePlegable.append(resumenCalculo, formulaCalculo);
+    info.append(nombre, explicacion, detallePlegable);
 
     const aporte = document.createElement('span');
     const signo = linea.aporte >= 0 ? '+' : '';

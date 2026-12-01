@@ -21,8 +21,17 @@ export class RepositorioHistorial {
   }
 
   /**
-   * Indica si el jugador repitió un tipo de carta con ese juez
-   * (ya sea en las cartas de la partida o respecto al historial previo con ese juez).
+   * Cuenta en cuántas partidas anteriores del mismo jugador ante el mismo juez
+   * se usó cada tipo de carta.
+   * @param {string} _juezId
+   * @returns {Promise<{ evidencia: number, ley: number, testigo: number }>}
+   */
+  async contarUsosPorTipoConJuez(_juezId) {
+    throw new Error('contarUsosPorTipoConJuez() debe ser implementado por una subclase.');
+  }
+
+  /**
+   * Indica si el jugador repitió un tipo de carta con ese juez en partidas anteriores.
    * @param {string} _juezId
    * @param {Array<string>} _tiposCartasJugadas
    * @returns {Promise<boolean>}

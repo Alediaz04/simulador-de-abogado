@@ -44,7 +44,7 @@ Por seguridad, las claves y credenciales de Firebase **no se suben a GitHub** (e
    ```
    - `HistorialFirestore` recibe `{ db, uid }` en su constructor.
    - Guarda el `uid` en cada partida (`JSON.parse(JSON.stringify(partida))`).
-   - Filtra **todas** las consultas (`obtenerTodas`, `repitioTipoCartaConJuez`) por `uid`.
+   - Filtra **todas** las consultas (`obtenerTodas`, `contarUsosPorTipoConJuez`, `repitioTipoCartaConJuez`) por `uid`.
    - `limpiar()` borra únicamente las partidas pertenecientes a ese `uid`.
 
 ### 4. Cómo ejecutar el proyecto
@@ -105,7 +105,7 @@ Por seguridad, las claves y credenciales de Firebase **no se suben a GitHub** (e
     styles.css                     (Estética de tribunal solemne/absurda y diseño responsive 320px+)
   /config
     juego.js                       (TAMANO_MANO = 5, MIN_CARTAS = 2, MAX_CARTAS = 3)
-    pesos.js                       (Pesos pA, pE, pG, pAb y penalizacionHistorial)
+    pesos.js                       (Pesos pA, pE, pG, pAb, PENALIZACION_POR_REPETICION y TOPE_PENALIZACION_HISTORIAL)
     umbral.js                      (Umbral de puntaje para GANADO / PERDIDO)
 /data-seed
   cartas.json                      (Catálogo de cartas ficticias)

@@ -161,3 +161,37 @@ Sin login, sin menús extra, sin sonidos.
 * **Resultado:** Interfaz funcional en `/src/ui` conectada al motor mediante eventos (`cartaJugada`, `veredictoListo`), con soporte para cantidades variables de jueces y cartas en `/data-seed`.
 * **Qué salió mal:** Sin inconvenientes; la interfaz delega el 100% de los cálculos a `/src/engine` y degrada con gracia a `HistorialMemoria` si no hay credenciales de Firebase configuradas.
 * **Qué se ajustó:** Se dejó preparado el consumo dinámico de los JSON para incorporar las nuevas semillas de jueces, cartas y casos.
+
+
+1/12/26
+
+Prompt arreglos de reglas del cliente:
+Cambiá la penalización por historial para cumplir la regla del cliente. Podés tocar /src/engine (solo la parte de penalización), /src/data, /src/config y /tests. No cambies /data-seed ni el resto de la fórmula.
+
+Regla: por cada tipo de carta (evidencia, ley, testigo) jugado en la mano actual, contá en cuántas partidas anteriores del mismo jugador ante el MISMO juez se usó ese tipo. Si hubo al menos 1 uso previo, ese tipo es una repetición y resta PENALIZACION_POR_REPETICION = 1. La suma se limita a TOPE_PENALIZACION_HISTORIAL = 3. Sin partidas previas ante ese juez no hay penalización, aunque la mano tenga dos cartas del mismo tipo.
+1. /src/config/pesos.js: reemplazá penalizacionHistorial = 5 por esas dos constantes, documentadas.
+2. RepositorioHistorial: agregá contarUsosPorTipoConJuez(juezId), que devuelva { evidencia, ley, testigo } con los usos previos del jugador (uid) ante ese juez. Implementalo en HistorialMemoria y HistorialFirestore.
+3. EstrategiaParametrica: usá ese conteo y generá UNA línea del desglose con el término "penalización por historial" (mismo nombre que hoy) y un detalle claro como "Repetiste carta de tipo Ley (2.ª vez ante este juez): −1". Si hay varias repeticiones, listalas.
+4. Actualizá la demo, las pruebas y el README. npm test, npm run demo y npm run build deben pasar. Informá qué pruebas cambiaste.
+
+Segundo  Prompt, cambiar orden de cartas:
+Hacé que el orden de las cartas no cambie el resultado. Solo /src/engine (alegato y cartas), /tests y la demo.
+1. El alegato suma los efectos de todas las cartas sin cortar en cada paso, y limita formalidad, ironia y teatralidad entre 0 y 10 UNA sola vez, al calcular el valor final. Mantené el patrón Decorator.
+2. El alegato debe informar, por parámetro, el valor sin limitar y el valor final.
+3. En el desglose, si un parámetro fue recortado, agregá al detalle de su línea el aviso con el valor original, por ejemplo "teatralidad 12 → 10 (recortado a 10)".
+4. Actualizá las pruebas: la del orden de cartas debe verificar que cualquier orden da el mismo puntaje; agregá una prueba del aviso de recorte. Corré npm test, npm run demo, npm run balance (informá los porcentajes nuevos) y npm run build.
+
+Tercer Prompt Desglose y Responsive para celular:
+Solo /src/ui y la presentación del desglose. No cambies números, fórmulas ni nombres de término. Si hace falta, agregá campos opcionales a las líneas del desglose (por ejemplo juezValor y alegatoValor) sin cambiar "termino" ni "aporte".
+1. Debajo de cada línea del desglose mostrá una frase corta en lugar de la fórmula abreviada, por ejemplo: "El juez prefiere formalidad 8 y tu alegato tiene 7: sumás 9 puntos". Dejá la fórmula en un detalle plegable "Ver cálculo".
+2. Agregá un glosario corto plegable: afinidad, evidencia, gravedad, absurdo del caso vs tolerancia del juez, penalización por historial, y qué significan pA, pE, pG y pAb.
+3. Agregá una línea sobre el rol del juez: "Cada juez tiene preferencias; cuanto más se parece tu alegato a ellas, más puntos sumás."
+4. En el celular, mantené visible el Tono Actual mientras se eligen las cartas.
+5. Probalo en 320 y 430 px de ancho. npm test y npm run build deben pasar.
+
+Cuarto Prompt Agregar Contenido:
+Solo textos de /data-seed (no cambies números) y el sorteo de GeneradorCasos.
+1. Reemplazá personas reales, obras y lugares conocidos por nombres inventados: Isaac Newton, "El Sospechoso de Siempre" y Narnia, y cualquier otro nombre propio real, película, libro o marca que encuentres en jueces, cartas y módulos.
+2. Ampliá a 8 opciones por módulo (acusados, cargos, contextos, leyesActivas y evidenciasDisponibles), absurdas y ficticias, y cambiá los textos repetidos o muy parecidos.
+3. En el sorteo, no repitas el mismo elemento de un módulo en dos partidas seguidas.
+4. npm test, npm run balance y npm run build deben pasar.

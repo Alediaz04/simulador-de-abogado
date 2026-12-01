@@ -4,35 +4,50 @@
     "El presidente del Club de Fans de las cucharas soperas",
     "Un coleccionista de pelusas umbilicales del siglo XIX",
     "Una campeona regional de ajedrez telepático",
-    "El inventor de un paraguas reversible para días soleados"
+    "El inventor de un paraguas reversible para días soleados",
+    "Un afinador de timbres de bicicleta con oído absoluto",
+    "La bibliotecaria oficial de libros con páginas en blanco",
+    "Un catador profesional de agua tibia de canilla"
   ],
   "cargos": [
     "enseñar filosofía existencialista a un cardumen de mojarras sin habilitación municipal",
     "estacionar un dirigible invisible en doble fila frente a una panadería",
     "sobornar a un semáforo con cumplidos para que cambie a verde antes de tiempo",
     "plagiar el silbido de una pava eléctrica en concurso público de talentos",
-    "exportar aire de montaña embotellado sin declarar las nubes incluidas"
+    "exportar aire de montaña embotellado sin declarar las nubes incluidas",
+    "organizar una carrera clandestina de caracoles con apuestas en botones de camisa",
+    "vender mapas de tesoros que conducen exclusivamente a la heladería de la esquina",
+    "instalar un peaje artesanal en el pasillo del tercer piso del consorcio"
   ],
   "contextos": [
     "durante un eclipse lunar no autorizado por el consorcio",
     "mientras sonaba un solo de kazoo en re menor",
     "en presencia de tres gnomos de jardín de porcelana",
     "justo cuando el reloj de la plaza marcaba las doce y cuarto de la tarde",
-    "ante la mirada atónita de una convención de carteros"
+    "ante la mirada atónita de una convención de carteros",
+    "bajo una llovizna sospechosamente localizada sobre una sola baldosa",
+    "en plena reunión extraordinaria de la liga de tejedores de bufandas infinitas",
+    "mientras un reloj cucú anunciaba la hora con tres minutos de demora deliberada"
   ],
   "leyesActivas": [
     "La última voluntad escrita en una servilleta de pizzería prevalece sobre cualquier ordenanza de tránsito astral",
-    "Todo artefacto invisible se considera bien estacionado si nadie tropieza con su sombra tres veces seguidas",
+    "Todo vehículo transparente se considera bien ubicado si nadie tropieza con su sombra tres veces seguidas",
     "Queda exento de habilitación municipal quien dialogue con fauna acuática utilizando únicamente preguntas retóricas",
     "El murmullo de electrodomésticos en hervor constituye patrimonio folclórico libre de derechos de autor",
-    "Cualquier fenómeno meteorológico envasado al vacío se presume de uso doméstico salvo protesta formal de un nubarrón"
+    "Cualquier fenómeno meteorológico envasado al vacío se presume de uso doméstico salvo protesta formal de un nubarrón",
+    "Las competencias de moluscos terrestres son legales siempre que ningún competidor supere el centímetro por minuto",
+    "Se autoriza el cobro de peajes domésticos únicamente si se entrega un caramelo masticable como comprobante fiscal",
+    "Todo reloj público con retraso mayor a dos minutos suspende automáticamente las multas de la cuadra"
   ],
   "evidenciasDisponibles": [
     "Un frasco etiquetado a mano «Suspiros de montaña, cosecha tardía» con sello de lacre",
-    "Una libreta de almacenero con tres croquis de dirigibles dibujados con crayón",
+    "Una libreta de almacenero con tres croquis geométricos dibujados con crayón azul",
     "Un boleto de calesita perforado dos veces en el mismo ángulo imposible",
-    "Una grabación en casete de cuarenta segundos donde solo se oye un burbujeo solemne",
-    "Un recibo de tintorería a nombre de «El Sospechoso de Siempre» manchado con almíbar"
+    "Una grabación en cinta de cuarenta segundos donde solo se oye un burbujeo solemne",
+    "Un recibo de tintorería a nombre de «Don Indefinido de Tal» manchado con almíbar",
+    "Un par de pantuflas con suela de goma que dejan huellas en forma de signos de interrogación",
+    "Un telegrama sin remitente que contiene únicamente la palabra «Sospechoso» repetida cuatro veces",
+    "Una brújula de bolsillo cuya aguja apunta obstinadamente hacia la cafetera del juzgado"
   ],
   "parametrosBase": [
     { "gravedad": 5, "absurdo": 5, "evidencia_disponible": 2 },

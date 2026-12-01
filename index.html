@@ -65,6 +65,9 @@
             </div>
             <h3 id="juez-nombre"></h3>
             <p id="juez-descripcion" class="texto-secundario"></p>
+            <p class="nota-rol-juez">
+              Cada juez tiene preferencias; cuanto más se parece tu alegato a ellas, más puntos sumás.
+            </p>
 
             <div class="lista-parametros" id="juez-parametros"></div>
           </article>
@@ -155,6 +158,24 @@
           <section class="seccion-desglose">
             <h3>Desglose Oficial del Fallo (Línea por Línea)</h3>
             <ul id="lista-desglose" class="lista-desglose"></ul>
+
+            <details class="glosario-plegable">
+              <summary>Glosario del tribunal y pesos de la fórmula</summary>
+              <dl class="lista-glosario">
+                <dt>Afinidad</dt>
+                <dd>Mide qué tan cerca está tu alegato de las preferencias del juez en formalidad, ironía y teatralidad (hasta 10 puntos por dimensión).</dd>
+                <dt>Evidencia</dt>
+                <dd>Suma de la evidencia disponible del caso más el bonus de evidencia de las cartas que jugaste.</dd>
+                <dt>Gravedad</dt>
+                <dd>Qué tan serio es el delito del expediente; a mayor gravedad, más puntos resta al veredicto.</dd>
+                <dt>Absurdo del caso vs. tolerancia del juez</dt>
+                <dd>Si el nivel de absurdo del caso supera la tolerancia a la ironía del juez, esa diferencia resta puntos.</dd>
+                <dt>Penalización por historial</dt>
+                <dd>Resta puntos si repetís tipos de carta (evidencia, ley o testigo) que ya usaste en partidas anteriores ante ese mismo juez.</dd>
+                <dt>Pesos (pA, pE, pG, pAb)</dt>
+                <dd>Multiplicadores de la fórmula: <strong>pA</strong> pondera cada afinidad, <strong>pE</strong> la evidencia total, <strong>pG</strong> la gravedad del caso y <strong>pAb</strong> el exceso de absurdo.</dd>
+              </dl>
+            </details>
           </section>
 
           <div class="acciones-pantalla">

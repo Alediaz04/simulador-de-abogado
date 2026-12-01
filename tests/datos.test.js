@@ -236,18 +236,58 @@ test('HALLAZGO (comportamiento actual): bonusEvidencia no tiene tope y puede inf
   assert.equal(veredicto.resultado, 'GANADO');
 });
 
-// --- HALLAZGO 2: el orden de las cartas cambia el resultado ---
-// CartaDecorator aplica el clamp 0..10 después de CADA carta, así que sumar y restar
-// no es conmutativo cuando se toca el borde.
-test('HALLAZGO (comportamiento actual): el orden de las cartas puede cambiar el puntaje', async () => {
+// --- Orden de las cartas: conmutativo (clamp único al final) ---
+test('el orden de las cartas no cambia el puntaje ni las afinidades', async () => {
   const ev = cartaPorId('ev-01');  // formalidad +1
   const tes = cartaPorId('tes-01'); // formalidad -2
+  const ley = cartaPorId('ley-03'); // formalidad +5
 
   const { veredicto: ordenA } = await jugar(crearMotor(), CASO, JUEZ, [ev, tes]);
   const { veredicto: ordenB } = await jugar(crearMotor(), CASO, JUEZ, [tes, ev]);
 
-  const afinidadFormalidad = (v) => v.lineasDesglose.find((l) => l.termino === 'Afinidad en Formalidad').aporte;
+  assert.equal(ordenA.puntajeFinal, ordenB.puntajeFinal);
 
-  assert.notEqual(afinidadFormalidad(ordenA), afinidadFormalidad(ordenB));
-  assert.notEqual(ordenA.puntajeFinal, ordenB.puntajeFinal);
+  const { veredicto: orden3A } = await jugar(crearMotor(), CASO, JUEZ, [ev, tes, ley]);
+  const { veredicto: orden3B } = await jugar(crearMotor(), CASO, JUEZ, [tes, ley, ev]);
+  const { veredicto: orden3C } = await jugar(crearMotor(), CASO, JUEZ, [ley, ev, tes]);
+
+  assert.equal(orden3A.puntajeFinal, orden3B.puntajeFinal);
+  assert.equal(orden3B.puntajeFinal, orden3C.puntajeFinal);
+});
+
+// --- Aviso de recorte en el desglose ---
+test('si un parámetro del alegato fue recortado, el desglose informa el valor original y el recortado', async () => {
+  const cartaAlta = {
+    id: 'rec-1',
+    tipo: 'testigo',
+    nombre: 'Drama Extremo',
+    formalidad: -3,
+    ironia: 0,
+    teatralidad: 7,
+    bonusEvidencia: 0
+  };
+  const cartaAlta2 = {
+    id: 'rec-2',
+    tipo: 'ley',
+    nombre: 'Ley Operística',
+    formalidad: -2,
+    ironia: 0,
+    teatralidad: 5,
+    bonusEvidencia: 0
+  };
+
+  const motor = crearMotor();
+  const { veredicto } = await jugar(motor, CASO, JUEZ, [cartaAlta, cartaAlta2]);
+
+  const resumen = motor.alegatoActual.obtenerResumenParametros();
+  assert.deepEqual(resumen.teatralidad, { sinLimitar: 12, final: 10 });
+  assert.deepEqual(resumen.formalidad, { sinLimitar: -5, final: 0 });
+
+  const lineaTeatralidad = veredicto.lineasDesglose.find((l) => l.termino === 'Afinidad en Teatralidad');
+  const lineaFormalidad = veredicto.lineasDesglose.find((l) => l.termino === 'Afinidad en Formalidad');
+  const lineaIronia = veredicto.lineasDesglose.find((l) => l.termino === 'Afinidad en Ironía');
+
+  assert.match(lineaTeatralidad.detalle, /teatralidad 12 → 10 \(recortado a 10\)/);
+  assert.match(lineaFormalidad.detalle, /formalidad -5 → 0 \(recortado a 0\)/);
+  assert.doesNotMatch(lineaIronia.detalle, /recortado/);
 });

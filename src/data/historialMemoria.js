@@ -20,6 +20,27 @@ export class HistorialMemoria extends RepositorioHistorial {
   }
 
   /**
+   * Cuenta en cuántas partidas anteriores ante el mismo juez se usó cada tipo de carta.
+   * @param {string} juezId
+   * @returns {Promise<{ evidencia: number, ley: number, testigo: number }>}
+   */
+  async contarUsosPorTipoConJuez(juezId) {
+    const conteo = { evidencia: 0, ley: 0, testigo: 0 };
+    const partidasConEsteJuez = this.partidas.filter((p) => p.juezId === juezId);
+
+    for (const partida of partidasConEsteJuez) {
+      const tiposEnPartida = new Set((partida.cartas ?? []).map((c) => c.tipo));
+      for (const tipo of tiposEnPartida) {
+        if (tipo in conteo) {
+          conteo[tipo] += 1;
+        }
+      }
+    }
+
+    return conteo;
+  }
+
+  /**
    * Verifica si el jugador ya utilizó alguno de los tipos de carta jugados
    * en partidas anteriores frente al mismo juez.
    * @param {string} juezId
@@ -27,12 +48,8 @@ export class HistorialMemoria extends RepositorioHistorial {
    * @returns {Promise<boolean>}
    */
   async repitioTipoCartaConJuez(juezId, tiposCartasJugadas) {
-    const partidasConEsteJuez = this.partidas.filter((p) => p.juezId === juezId);
-    const tiposUsadosPreviamente = new Set(
-      partidasConEsteJuez.flatMap((p) => (p.cartas ?? []).map((c) => c.tipo))
-    );
-
-    return tiposCartasJugadas.some((tipo) => tiposUsadosPreviamente.has(tipo));
+    const conteo = await this.contarUsosPorTipoConJuez(juezId);
+    return tiposCartasJugadas.some((tipo) => (conteo[tipo] ?? 0) > 0);
   }
 
   async limpiar() {
